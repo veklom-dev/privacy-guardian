@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Veklom Endpoint Bouncer"
+description = "A privacy-focused endpoint inventory workspace for reviewing explicitly imported Windows system metadata, identifying gaps in visibility, and organizing protected-resource policies without collecting file contents or secrets."
+version = "1.0.0"
+id = "artifacts/endpoint-bouncer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25081
+
+[services.development]
+run = "pnpm --filter @workspace/endpoint-bouncer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/endpoint-bouncer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/endpoint-bouncer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25081"
+BASE_PATH = "/"
