@@ -2,6 +2,10 @@
 
 - This is an inventory viewer, not an endpoint guard. It cannot block reads,
   writes, applications, network traffic, or remote-control software.
+- There is no local agent, Ollama connection, policy broker, or frontier-model
+  integration. Policy is not configured; enforcement is not verified.
+- Deny-by-default is a documented requirement for future broker operations,
+  not an OS-backed guarantee in this MVP.
 - The browser cannot inspect its host computer. Data is only as current and
   complete as the user's explicit import.
 - The Windows exporter is supplied for review and has not been executed or

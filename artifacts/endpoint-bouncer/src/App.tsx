@@ -341,6 +341,34 @@ function AppHome() {
           {error && <div className="banner" role="alert"><AlertCircle className="banner-icon" size={17} /><div><strong>Import issue</strong><p>{error}</p></div><button className="icon-btn" type="button" onClick={() => setError('')} aria-label="Dismiss import issue" data-testid="button-dismiss-error"><X /></button></div>}
           {!!snapshot?.collectionWarnings?.length && <div className="banner" role="status"><Info className="banner-icon" size={17} /><div><strong>Some sources may be incomplete</strong><p>{snapshot.collectionWarnings.join(' ')}</p></div></div>}
 
+          <section className="authority-section" aria-label="Authority status">
+            <div className="section-head"><div><h2>Authority status</h2><p>Inventory, policy, and enforcement are tracked separately.</p></div><span className="section-side">DENY BY DEFAULT</span></div>
+            <div className="authority-grid">
+              <div className="authority-card">
+                <span className="authority-label">Inventory available</span>
+                <strong className="authority-value">{snapshot ? 'Imported snapshot' : 'Not available'}</strong>
+                <span className={`tag ${snapshot ? 'good' : ''}`}>{snapshot ? 'AVAILABLE' : 'NOT AVAILABLE'}</span>
+                <p>Owner-selected metadata only; its completeness is not verified.</p>
+              </div>
+              <div className="authority-card">
+                <span className="authority-label">Policy configured</span>
+                <strong className="authority-value">Not configured</strong>
+                <span className="tag">NOT CONFIGURED</span>
+                <p>No policy broker or approved operation is connected.</p>
+              </div>
+              <div className="authority-card">
+                <span className="authority-label">Enforcement verified</span>
+                <strong className="authority-value">Not verified</strong>
+                <span className="tag">NOT VERIFIED</span>
+                <p>No OS-backed access control is installed or tested by this app.</p>
+              </div>
+            </div>
+            <div className="authority-rule" role="note">
+              <Shield size={16} />
+              <p><strong>Deny by default for any future agent action.</strong> No local agent is connected and this app grants no endpoint authority. A future model may explain only owner-shared metadata; it must never approve or override policy. Unknown identity, approval, target, or enforcement state must remain denied or unverified at the actual resource boundary.</p>
+            </div>
+          </section>
+
           <section aria-label="Snapshot overview">
             <div className="overview-grid">
               <div className="overview-card"><div className="overview-label">Snapshot status</div><div className="overview-value">{snapshot ? 'Imported' : 'No snapshot'}</div><div className="overview-note">{snapshot ? 'Owner-selected JSON file' : 'Waiting for owner import'}</div></div>

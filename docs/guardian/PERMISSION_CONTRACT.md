@@ -2,7 +2,25 @@
 
 The MVP has no privileged broker and accepts no requests to perform actions on
 the endpoint. Its only system-facing behavior is the optional, manually run
-metadata exporter.
+metadata exporter. The set of operations this app is authorized to perform on
+the endpoint is empty; this does not mean Windows access is being blocked.
+
+## Deny-by-default requirement for future components
+
+- Missing, unknown, expired, revoked, altered, or replayed authorization must
+  result in denial.
+- A denial must be enforced by the actual resource or a narrowly scoped broker,
+  not by a model instruction, UI message, or log entry.
+- Local models may explain only owner-selected, redacted inventory fields.
+  Neither local agents nor frontier models may create, expand, approve, or
+  override policy.
+- Policy, approvals, evidence, broker binaries, and credentials must not be
+  writable by a protected workload.
+- A model outage or missing agent identity must not trigger another connector,
+  cloud model, or delegated identity as a fallback.
+
+These are requirements for a separately reviewed feature; none are implemented
+or verified by the current MVP.
 
 ## Exporter behavior
 

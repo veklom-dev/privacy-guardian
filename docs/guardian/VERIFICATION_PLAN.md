@@ -26,6 +26,11 @@
   enforced policy.
 - Inspect browser network activity during import and confirm the inventory
   content is not sent to a server.
+- Confirm the authority status shows inventory availability separately from
+  policy configuration and enforcement verification, and never labels this
+  inventory-only MVP as protected.
+- Verify that no model or local agent is connected and that no operation
+  broker accepts endpoint actions in this release.
 
 ## Windows exporter checks
 
@@ -36,6 +41,14 @@ contains file contents, command-line arguments, or credential values. Test
 under a standard user first; record inaccessible sources as warnings. Do not
 test by attempting to evade monitoring or by interacting with another
 person's device.
+
+## Future broker checks — not implemented
+
+Before any local agent or enforcement release, test that unapproved file,
+network, command, and connector operations are denied at the resource or broker
+boundary. Also test unknown identity, unavailable enforcement, revoked or
+replayed permits, alternate connectors, and model fallback. Until those tests
+run against real enforcement controls, the status must remain **NOT VERIFIED**.
 
 ## Acceptance language
 

@@ -26,3 +26,19 @@ validates the version and fields, and drops fields outside the allowlist.
 The MVP does not enforce filesystem, application, network, or account policy.
 Those boundaries remain the responsibility of supported Windows controls and
 must not be inferred from a dashboard status.
+
+## Future role separation
+
+The current version has no local AI agent and no policy broker. If added later,
+the inventory UI may share only fields the owner explicitly selects and
+redacts; a local model may explain those fields but cannot authorize
+operations. Frontier models have no endpoint-access or security-authority
+role. Only a separate, narrow broker may check explicit owner-approved
+operations against an allowlist, and the operating system or protected resource
+must enforce the decision.
+
+For a future Ollama integration, local-only mode, downloaded approved models,
+and no cloud fallback must be enforced and verified in configuration and
+runtime behavior. A prompt or an environment variable by itself is not an
+endpoint security boundary. No Ollama integration or model call exists in this
+MVP.

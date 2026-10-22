@@ -13,3 +13,8 @@ module provides a security boundary.
 The MVP is currently independent of both repositories. Any later reuse
 requires a written decision covering source reviewed, license compatibility,
 tests performed, and remaining limitations.
+
+For every module proposed for reuse, maintain a register of its purpose,
+integration point, configuration, failure behavior, and test evidence. A
+module's presence is not evidence that it is active or protective; unverified
+modules must remain explicitly marked **NOT VERIFIED**.
