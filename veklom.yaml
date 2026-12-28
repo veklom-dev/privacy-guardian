@@ -1,0 +1,42 @@
+# VGS-004 Corporate Repository Manifest
+# Descriptive only — grants no execution authority and holds no secrets.
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+manifest:
+  approved_for_publication: false
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "Canada"
+  statute: "Canada Business Corporations Act"
+  ownership_status: "PENDING_VERIFICATION"
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-PRIVACY-GUARDIAN"
+  name: "Privacy Guardian"
+  slug: "privacy-guardian"
+  summary: "Privacy Guardian — A VEKLOM Technology Product (VGS-004)."
+
+repository:
+  name: "privacy-guardian"
+  url: "https://github.com/veklom-dev/privacy-guardian"
+  classification: "DISCOVERY"
+  visibility: "PUBLIC"
+
+verification:
+  overall_status: "PENDING"
+
+legal:
+  incorporation_disclaimer: "Federal incorporation under the Canada Business Corporations Act does not constitute Government of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic intellectual property assignment, or a guarantee of technical or commercial performance."
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
